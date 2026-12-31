@@ -1,10 +1,18 @@
 {
-  "last_update_id": 892829585,
+  "last_update_id": 892829589,
   "positions": {},
   "alertes_envoyees": {
     "EMERG_TGB": 1798756447.7547293,
     "EMERG_HBM": 1798756447.8279717,
     "EMERG_FCX": 1798756447.8536503,
     "EMERG_JSM": 1798756447.925684
+  },
+  "watchlist": {
+    "Nasdaq 100": "QQQ",
+    "Nvidia": "NVDA",
+    "Tesla": "TSLA",
+    "Meta": "META",
+    "Bitcoin": "BTC-USD",
+    "Solana": "SOL-USD"
   }
 }
