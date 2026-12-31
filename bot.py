@@ -43,7 +43,7 @@ def envoyer_telegram(message):
 
 def lire_commandes(etat):
     offset = etat.get("last_update_id", 0) + 1
-        try:
+    try:
         resp = requests.get(f"{BASE_URL}/getUpdates?offset={offset}", timeout=10)
         print("STATUS TELEGRAM:", resp.status_code, resp.text)
         r = resp.json()
