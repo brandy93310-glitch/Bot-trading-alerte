@@ -1,18 +1,20 @@
-name: Bot Trading Telegram
+name: Trading Bot Quant Niveau 100
 
 on:
   schedule:
-    - cron: '*/30 * * * *'
-  workflow_dispatch:
+    # Toutes les 30 minutes, du lundi au vendredi (heures UTC)
+    - cron: '*/30 * * * 1-5'
+  workflow_dispatch: # Permet de lancer le bot manuellement avec le bouton "Run workflow"
 
 permissions:
-  contents: write
+  contents: write # Indispensable pour que le bot puisse sauvegarder state.json
 
 jobs:
   run-bot:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Récupérer le dépôt
+      - name: Récupérer le code du dépôt
         uses: actions/checkout@v4
 
       - name: Installer Python
@@ -21,17 +23,20 @@ jobs:
           python-version: '3.11'
 
       - name: Installer les dépendances
-        run: pip install yfinance pandas requests
+        run: |
+          pip install --upgrade pip
+          pip install yfinance pandas requests
 
-      - name: Lancer le bot
+      - name: Lancer le bot de trading
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python bot.py
 
       - name: Sauvegarder la mémoire (state.json)
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git add state.json
-          git diff --staged --quiet || (git commit -m "Mise à jour état bot" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update state.json" && git push)
